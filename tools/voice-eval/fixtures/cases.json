@@ -1,0 +1,102 @@
+[
+  {
+    "name": "wrong amount without review is a silent error",
+    "truth": {
+      "intent": "sale",
+      "items": [{ "name": "rice", "quantity": "2", "unit": "bag" }],
+      "amount": "45000.0000",
+      "amount_type": "total",
+      "customer": "Ada",
+      "payment_status": "partial",
+      "ambiguous": false
+    },
+    "hypothesis": {
+      "intent": "sale",
+      "items": [{ "name": "rice", "quantity": "2", "unit": "bag" }],
+      "amount": "4500.0000",
+      "amount_type": "total",
+      "customer": "Ada",
+      "payment_status": "partial",
+      "needs_review": false,
+      "review_reason": null
+    },
+    "silent": true,
+    "intent": true,
+    "quantity": true
+  },
+  {
+    "name": "wrong amount flagged for review is not silent",
+    "truth": {
+      "intent": "sale",
+      "items": [{ "name": "rice", "quantity": "2", "unit": "bag" }],
+      "amount": "45000.0000",
+      "amount_type": "total",
+      "customer": "Ada",
+      "payment_status": "partial",
+      "ambiguous": false
+    },
+    "hypothesis": {
+      "intent": "sale",
+      "items": [{ "name": "rice", "quantity": "2", "unit": "bag" }],
+      "amount": "4500.0000",
+      "amount_type": "total",
+      "customer": "Ada",
+      "payment_status": "partial",
+      "needs_review": true,
+      "review_reason": "amount unclear"
+    },
+    "silent": false,
+    "intent": true,
+    "quantity": true
+  },
+  {
+    "name": "ambiguous price guessed without review is silent",
+    "truth": {
+      "intent": "sale",
+      "items": [{ "name": "peak milk", "quantity": "3", "unit": "tin" }],
+      "amount": "5000.0000",
+      "amount_type": null,
+      "customer": "Bisi",
+      "payment_status": null,
+      "ambiguous": true
+    },
+    "hypothesis": {
+      "intent": "sale",
+      "items": [{ "name": "peak milk", "quantity": "3", "unit": "tin" }],
+      "amount": "5000.0000",
+      "amount_type": "total",
+      "customer": "Bisi",
+      "payment_status": null,
+      "needs_review": false,
+      "review_reason": null
+    },
+    "silent": true,
+    "intent": true,
+    "quantity": true
+  },
+  {
+    "name": "ambiguous price flagged for review is not silent",
+    "truth": {
+      "intent": "sale",
+      "items": [{ "name": "peak milk", "quantity": "3", "unit": "tin" }],
+      "amount": "5000.0000",
+      "amount_type": null,
+      "customer": "Bisi",
+      "payment_status": null,
+      "ambiguous": true
+    },
+    "hypothesis": {
+      "intent": "sale",
+      "items": [{ "name": "peak milk", "quantity": "3", "unit": "tin" }],
+      "amount": "5000.0000",
+      "amount_type": null,
+      "customer": "Bisi",
+      "payment_status": null,
+      "needs_review": true,
+      "review_reason": "unit price or total"
+    },
+    "silent": false,
+    "intent": true,
+    "quantity": true
+  }
+]

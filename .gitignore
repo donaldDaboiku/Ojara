@@ -1,0 +1,8 @@
+.env
+**/.env
+tools/voice-eval/audio/
+tools/voice-eval/output/
+*.wav
+*.mp3
+*.m4a
+*.webm

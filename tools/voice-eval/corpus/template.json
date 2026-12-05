@@ -1,0 +1,19 @@
+{
+  "id": "P00",
+  "language": "nigerian_english",
+  "intent": "sale",
+  "prompt": "I sold two bags of rice to Ada for forty-five thousand naira. She paid twenty thousand.",
+  "ground_truth": {
+    "intent": "sale",
+    "items": [
+      { "name": "rice", "quantity": "2", "unit": "bag" }
+    ],
+    "amount": "45000.0000",
+    "amount_type": "total",
+    "customer": "Ada",
+    "payment_status": "partial"
+  },
+  "ambiguous": false,
+  "status": "unrecorded",
+  "note": "Example shape only. This row is not part of the 40-prompt corpus. Condition and speaker are assigned by the roster when a real clip is recorded."
+}

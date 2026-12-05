@@ -1,0 +1,816 @@
+openapi: 3.0.3
+info:
+  title: Ojara API
+  version: 0.1.0
+  description: Phase 1 API for ỌJÀRA. Money amounts are decimal strings.
+servers:
+  - url: /api/v1
+paths:
+  /auth/register:
+    post:
+      summary: Register with a phone number
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '201':
+          description: Account created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '422':
+          $ref: '#/components/responses/Error'
+  /auth/login:
+    post:
+      summary: Log in with a phone number
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Logged in
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+        '422':
+          $ref: '#/components/responses/Error'
+  /auth/logout:
+    post:
+      summary: Revoke the current token
+      security:
+        - bearer: []
+      responses:
+        '200':
+          description: Logged out
+  /auth/me:
+    get:
+      summary: Current user
+      security:
+        - bearer: []
+      responses:
+        '200':
+          description: Current user
+  /auth/forgot-password:
+    post:
+      summary: Email a password reset link
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                phone:
+                  type: string
+      responses:
+        '200':
+          description: Reset accepted when an email was supplied
+        '422':
+          description: Phone-only reset is not available yet
+  /auth/reset-password:
+    post:
+      summary: Set a new password from an email token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, token, password]
+              properties:
+                email:
+                  type: string
+                token:
+                  type: string
+                password:
+                  type: string
+      responses:
+        '200':
+          description: Password updated
+        '422':
+          $ref: '#/components/responses/Error'
+  /auth/tokens:
+    get:
+      summary: List the current user's tokens
+      security:
+        - bearer: []
+      responses:
+        '200':
+          description: Token page
+  /auth/tokens/{id}:
+    delete:
+      summary: Revoke one token
+      security:
+        - bearer: []
+      parameters:
+        - $ref: '#/components/parameters/TokenId'
+      responses:
+        '200':
+          description: Token revoked
+        '404':
+          $ref: '#/components/responses/Error'
+  /businesses:
+    get:
+      summary: List businesses the user belongs to
+      security:
+        - bearer: []
+      responses:
+        '200':
+          description: Memberships
+    post:
+      summary: Create a business, its default branch, settings and chart
+      security:
+        - bearer: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, type]
+              properties:
+                name:
+                  type: string
+                type:
+                  type: string
+                  enum: [retail, service, job, hybrid]
+      responses:
+        '201':
+          description: Business created
+  /businesses/current:
+    get:
+      summary: Current business
+      security:
+        - bearer: []
+      parameters:
+        - $ref: '#/components/parameters/BusinessId'
+      responses:
+        '200':
+          description: Current business
+        '404':
+          $ref: '#/components/responses/Error'
+    patch:
+      summary: Update the current business
+      security:
+        - bearer: []
+      parameters:
+        - $ref: '#/components/parameters/BusinessId'
+      responses:
+        '200':
+          description: Updated
+        '403':
+          $ref: '#/components/responses/Error'
+  /branches:
+    get:
+      summary: Branches in the current business
+      security:
+        - bearer: []
+      parameters:
+        - $ref: '#/components/parameters/BusinessId'
+      responses:
+        '200':
+          description: Branches
+  /branches/{branch}:
+    get:
+      summary: One branch in the current business
+      security:
+        - bearer: []
+      parameters:
+        - $ref: '#/components/parameters/BusinessId'
+        - name: branch
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Branch
+        '404':
+          $ref: '#/components/responses/Error'
+  /settings:
+    get:
+      summary: Business settings
+      security:
+        - bearer: []
+      parameters:
+        - $ref: '#/components/parameters/BusinessId'
+      responses:
+        '200':
+          description: Settings
+    patch:
+      summary: Update settings
+      security:
+        - bearer: []
+      parameters:
+        - $ref: '#/components/parameters/BusinessId'
+      responses:
+        '200':
+          description: Updated
+        '403':
+          $ref: '#/components/responses/Error'
+  /accounts:
+    get:
+      summary: Chart of accounts
+      security:
+        - bearer: []
+      parameters:
+        - $ref: '#/components/parameters/BusinessId'
+      responses:
+        '200':
+          description: Accounts
+  /members:
+    get:
+      summary: Members and roles
+      security:
+        - bearer: []
+      parameters:
+        - $ref: '#/components/parameters/BusinessId'
+      responses:
+        '200':
+          description: Members
+    post:
+      summary: Add a member
+      security:
+        - bearer: []
+      parameters:
+        - $ref: '#/components/parameters/BusinessId'
+      responses:
+        '201':
+          description: Member added
+        '403':
+          $ref: '#/components/responses/Error'
+  /members/{id}:
+    patch:
+      summary: Change a member role
+      security:
+        - bearer: []
+      parameters:
+        - $ref: '#/components/parameters/BusinessId'
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Role changed
+        '403':
+          $ref: '#/components/responses/Error'
+  /reports/trial-balance:
+    get:
+      summary: Trial balance
+      security:
+        - bearer: []
+      parameters:
+        - $ref: '#/components/parameters/BusinessId'
+      responses:
+        '200':
+          description: Debit and credit totals as decimal strings
+        '403':
+          $ref: '#/components/responses/Error'
+  /audit-logs:
+    get:
+      summary: Audit log
+      security:
+        - bearer: []
+      parameters:
+        - $ref: '#/components/parameters/BusinessId'
+      responses:
+        '200':
+          description: Audit page
+        '403':
+          $ref: '#/components/responses/Error'
+  /journal-entries:
+    post:
+      summary: Post a balanced journal entry
+      security:
+        - bearer: []
+      parameters:
+        - $ref: '#/components/parameters/BusinessId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JournalRequest'
+      responses:
+        '201':
+          description: Posted
+        '409':
+          $ref: '#/components/responses/Error'
+        '422':
+          $ref: '#/components/responses/Error'
+  /journal-entries/{journalEntry}/reversals:
+    post:
+      summary: Reverse a posted entry
+      security:
+        - bearer: []
+      parameters:
+        - $ref: '#/components/parameters/BusinessId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - name: journalEntry
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '201':
+          description: Reversal posted
+  /products:
+    get:
+      summary: List products
+      security:
+        - bearer: []
+      parameters:
+        - $ref: '#/components/parameters/BusinessId'
+      responses:
+        '200':
+          description: Products with decimal string prices
+    post:
+      summary: Create a product
+      security:
+        - bearer: []
+      parameters:
+        - $ref: '#/components/parameters/BusinessId'
+      responses:
+        '201':
+          description: Product created
+        '403':
+          $ref: '#/components/responses/Error'
+  /products/{product}:
+    get:
+      summary: Show a product in this business
+      security:
+        - bearer: []
+      parameters:
+        - $ref: '#/components/parameters/BusinessId'
+        - name: product
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Product
+        '404':
+          $ref: '#/components/responses/Error'
+  /customers:
+    get:
+      summary: List customers
+      security:
+        - bearer: []
+      parameters:
+        - $ref: '#/components/parameters/BusinessId'
+      responses:
+        '200':
+          description: Customers
+    post:
+      summary: Create a customer
+      security:
+        - bearer: []
+      parameters:
+        - $ref: '#/components/parameters/BusinessId'
+      responses:
+        '201':
+          description: Customer created
+        '403':
+          $ref: '#/components/responses/Error'
+  /customers/{customer}:
+    get:
+      summary: Show a customer in this business
+      security:
+        - bearer: []
+      parameters:
+        - $ref: '#/components/parameters/BusinessId'
+        - name: customer
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Customer
+        '404':
+          $ref: '#/components/responses/Error'
+  /sales:
+    post:
+      summary: Post a cash or credit sale
+      security:
+        - bearer: []
+      parameters:
+        - $ref: '#/components/parameters/BusinessId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      responses:
+        '201':
+          description: Sale posted. Totals are decimal strings
+        '403':
+          $ref: '#/components/responses/Error'
+        '409':
+          $ref: '#/components/responses/Error'
+        '422':
+          $ref: '#/components/responses/Error'
+  /customer-payments:
+    post:
+      summary: Record a customer payment. Extra money becomes a deposit
+      security:
+        - bearer: []
+      parameters:
+        - $ref: '#/components/parameters/BusinessId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      responses:
+        '201':
+          description: Payment posted
+        '422':
+          $ref: '#/components/responses/Error'
+  /expenses:
+    post:
+      summary: Record an operating expense
+      security:
+        - bearer: []
+      parameters:
+        - $ref: '#/components/parameters/BusinessId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      responses:
+        '201':
+          description: Expense posted
+        '422':
+          $ref: '#/components/responses/Error'
+  /opening-balances:
+    post:
+      summary: Record opening balances once per business
+      security:
+        - bearer: []
+      parameters:
+        - $ref: '#/components/parameters/BusinessId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      responses:
+        '201':
+          description: Opening posted. Capital is a decimal string
+        '422':
+          $ref: '#/components/responses/Error'
+  /reports/cashbook:
+    get:
+      summary: Cash, bank and POS movement for a date
+      security:
+        - bearer: []
+      parameters:
+        - $ref: '#/components/parameters/BusinessId'
+        - name: date
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: Cashbook rows
+  /reports/daily-summary:
+    get:
+      summary: Sales and expenses for a date
+      security:
+        - bearer: []
+      parameters:
+        - $ref: '#/components/parameters/BusinessId'
+        - name: date
+          in: query
+          required: true
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: Daily totals as decimal strings
+  /reports/receivables:
+    get:
+      summary: Customer balances and the Accounts Receivable control
+      security:
+        - bearer: []
+      parameters:
+        - $ref: '#/components/parameters/BusinessId'
+      responses:
+        '200':
+          description: Control and subledger decimal strings
+  /suppliers:
+    get:
+      summary: List suppliers
+      security: [{ bearer: [] }]
+      parameters: [{ $ref: '#/components/parameters/BusinessId' }]
+      responses:
+        '200': { description: Suppliers }
+    post:
+      summary: Create a supplier
+      security: [{ bearer: [] }]
+      parameters: [{ $ref: '#/components/parameters/BusinessId' }]
+      responses:
+        '201': { description: Supplier created }
+  /suppliers/{supplier}:
+    get:
+      summary: Show a supplier in this business
+      security: [{ bearer: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/BusinessId' }
+        - { name: supplier, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200': { description: Supplier }
+        '404': { $ref: '#/components/responses/Error' }
+  /purchases:
+    post:
+      summary: Post a purchase. Transport is added to inventory cost
+      security: [{ bearer: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/BusinessId' }
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      responses:
+        '201': { description: Purchase posted }
+        '422': { $ref: '#/components/responses/Error' }
+  /supplier-payments:
+    post:
+      summary: Pay a supplier
+      security: [{ bearer: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/BusinessId' }
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      responses:
+        '201': { description: Payment posted }
+  /sale-returns:
+    post:
+      summary: Return goods from a sale
+      security: [{ bearer: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/BusinessId' }
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      responses:
+        '201': { description: Return posted }
+  /stocktakes:
+    post:
+      summary: Set the counted quantity for a product
+      security: [{ bearer: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/BusinessId' }
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+      responses:
+        '201': { description: Count posted }
+  /sales/{sale}/receipt:
+    get:
+      summary: Receipt or invoice PDF
+      security: [{ bearer: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/BusinessId' }
+        - { name: sale, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200': { description: PDF document }
+  /customers/{customer}/statement:
+    get:
+      summary: Customer statement PDF
+      security: [{ bearer: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/BusinessId' }
+        - { name: customer, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200': { description: PDF document }
+  /suppliers/{supplier}/statement:
+    get:
+      summary: Supplier statement PDF
+      security: [{ bearer: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/BusinessId' }
+        - { name: supplier, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200': { description: PDF document }
+  /reports/payables:
+    get:
+      summary: Supplier balances and Accounts Payable
+      security: [{ bearer: [] }]
+      parameters: [{ $ref: '#/components/parameters/BusinessId' }]
+      responses:
+        '200': { description: Control and subledger decimal strings }
+  /reports/profit:
+    get:
+      summary: Gross and net profit. Purchases and drawings are excluded
+      security: [{ bearer: [] }]
+      parameters: [{ $ref: '#/components/parameters/BusinessId' }]
+      responses:
+        '200': { description: Profit decimal strings }
+  /reports/cash-flow:
+    get:
+      summary: Cash, bank and POS in and out between two dates
+      security: [{ bearer: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/BusinessId' }
+        - { name: from, in: query, required: true, schema: { type: string, format: date } }
+        - { name: to, in: query, required: true, schema: { type: string, format: date } }
+      responses:
+        '200': { description: Inflow and outflow decimal strings }
+  /reports/low-stock:
+    get:
+      summary: Products at or below their warning level
+      security: [{ bearer: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/BusinessId' }
+        - { name: branch_id, in: query, required: true, schema: { type: integer } }
+      responses:
+        '200': { description: Low stock rows }
+  /assistant/messages:
+    post:
+      summary: Ask the assistant. A proposal is not posted until it is confirmed
+      security: [{ bearer: [] }]
+      parameters: [{ $ref: '#/components/parameters/BusinessId' }]
+      responses:
+        '200': { description: A clarification, a report, or a proposal }
+        '422': { $ref: '#/components/responses/Error' }
+  /assistant/receipts:
+    post:
+      summary: Paste receipt lines. A photo is not read. Confirm is still required
+      security: [{ bearer: [] }]
+      parameters: [{ $ref: '#/components/parameters/BusinessId' }]
+      responses:
+        '200': { description: A clarification or a purchase proposal }
+        '422': { $ref: '#/components/responses/Error' }
+  /barcodes/{code}:
+    get:
+      summary: Find a product in this business by barcode
+      security: [{ bearer: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/BusinessId' }
+        - { name: code, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: The product }
+        '404': { $ref: '#/components/responses/Error' }
+  /assistant/proposals:
+    get:
+      summary: List recent assistant proposals
+      security: [{ bearer: [] }]
+      parameters: [{ $ref: '#/components/parameters/BusinessId' }]
+      responses:
+        '200': { description: Proposals }
+  /assistant/proposals/{proposal}/confirm:
+    post:
+      summary: Confirm a proposal. This is the only path that posts it
+      security: [{ bearer: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/BusinessId' }
+        - { $ref: '#/components/parameters/IdempotencyKey' }
+        - { name: proposal, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200': { description: Confirmed proposal }
+        '422': { $ref: '#/components/responses/Error' }
+  /assistant/proposals/{proposal}/reject:
+    post:
+      summary: Reject a proposal
+      security: [{ bearer: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/BusinessId' }
+        - { name: proposal, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200': { description: Rejected proposal }
+  /assistant/proposals/{proposal}/revisions:
+    post:
+      summary: Edit a proposal by creating a new revision
+      security: [{ bearer: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/BusinessId' }
+        - { name: proposal, in: path, required: true, schema: { type: integer } }
+      responses:
+        '201': { description: New revision }
+components:
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+  parameters:
+    BusinessId:
+      name: X-Business-Id
+      in: header
+      required: true
+      schema:
+        type: integer
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema:
+        type: string
+        format: uuid
+    TokenId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+  responses:
+    Error:
+      description: Error envelope
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorEnvelope'
+  schemas:
+    ErrorEnvelope:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, details]
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+            details:
+              type: object
+    RegisterRequest:
+      type: object
+      required: [name, phone, password]
+      properties:
+        name:
+          type: string
+        phone:
+          type: string
+        email:
+          type: string
+        password:
+          type: string
+        device_name:
+          type: string
+    LoginRequest:
+      type: object
+      required: [phone, password, device_name]
+      properties:
+        phone:
+          type: string
+        password:
+          type: string
+        device_name:
+          type: string
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        phone:
+          type: string
+        email:
+          type: string
+          nullable: true
+    AuthResponse:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            token:
+              type: string
+            user:
+              $ref: '#/components/schemas/User'
+    LoginResponse:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            token:
+              type: string
+            user:
+              $ref: '#/components/schemas/User'
+            businesses:
+              type: array
+              items:
+                type: object
+    JournalRequest:
+      type: object
+      required: [branch_id, entry_date, lines]
+      properties:
+        branch_id:
+          type: integer
+        entry_date:
+          type: string
+          format: date
+        memo:
+          type: string
+        lines:
+          type: array
+          minItems: 2
+          items:
+            type: object
+            required: [account_id, debit, credit]
+            properties:
+              account_id:
+                type: integer
+              debit:
+                type: string
+              credit:
+                type: string

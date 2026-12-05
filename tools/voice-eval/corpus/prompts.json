@@ -1,0 +1,566 @@
+[
+  {
+    "id": "P01",
+    "language": "nigerian_english",
+    "intent": "sale",
+    "prompt": "I sold two bags of rice to Ada for forty-five thousand naira. She paid twenty thousand.",
+    "ground_truth": {
+      "intent": "sale",
+      "items": [{ "name": "rice", "quantity": "2", "unit": "bag" }],
+      "amount": "45000.0000",
+      "amount_type": "total",
+      "customer": "Ada",
+      "payment_status": "partial"
+    }
+  },
+  {
+    "id": "P02",
+    "language": "nigerian_english",
+    "intent": "sale",
+    "prompt": "Bola bought half bag of beans for eight thousand naira and paid in full.",
+    "ground_truth": {
+      "intent": "sale",
+      "items": [{ "name": "beans", "quantity": "0.5", "unit": "bag" }],
+      "amount": "8000.0000",
+      "amount_type": "total",
+      "customer": "Bola",
+      "payment_status": "paid"
+    }
+  },
+  {
+    "id": "P03",
+    "language": "nigerian_english",
+    "intent": "sale",
+    "prompt": "Sell one crate of eggs at two thousand five hundred naira each to Chidi. He paid cash.",
+    "ground_truth": {
+      "intent": "sale",
+      "items": [{ "name": "eggs", "quantity": "1", "unit": "crate" }],
+      "amount": "2500.0000",
+      "amount_type": "unit_price",
+      "customer": "Chidi",
+      "payment_status": "paid"
+    }
+  },
+  {
+    "id": "P04",
+    "language": "nigerian_english",
+    "intent": "sale",
+    "prompt": "Musa collected four cartons of milk. The total is N45,000 and he will pay later.",
+    "ground_truth": {
+      "intent": "sale",
+      "items": [{ "name": "milk", "quantity": "4", "unit": "carton" }],
+      "amount": "45000.0000",
+      "amount_type": "total",
+      "customer": "Musa",
+      "payment_status": "credit"
+    }
+  },
+  {
+    "id": "P05",
+    "language": "pidgin",
+    "intent": "sale",
+    "prompt": "I sell two bag of rice give Ada. Na forty-five thousand. She pay twenty thousand.",
+    "ground_truth": {
+      "intent": "sale",
+      "items": [{ "name": "rice", "quantity": "2", "unit": "bag" }],
+      "amount": "45000.0000",
+      "amount_type": "total",
+      "customer": "Ada",
+      "payment_status": "partial"
+    }
+  },
+  {
+    "id": "P06",
+    "language": "pidgin",
+    "intent": "sale",
+    "prompt": "Bola buy half bag of beans. E pay eight thousand complete.",
+    "ground_truth": {
+      "intent": "sale",
+      "items": [{ "name": "beans", "quantity": "0.5", "unit": "bag" }],
+      "amount": "8000.0000",
+      "amount_type": "total",
+      "customer": "Bola",
+      "payment_status": "paid"
+    }
+  },
+  {
+    "id": "P07",
+    "language": "pidgin",
+    "intent": "sale",
+    "prompt": "One crate of egg na two thousand five hundred for one. Chidi pay cash.",
+    "ground_truth": {
+      "intent": "sale",
+      "items": [{ "name": "eggs", "quantity": "1", "unit": "crate" }],
+      "amount": "2500.0000",
+      "amount_type": "unit_price",
+      "customer": "Chidi",
+      "payment_status": "paid"
+    }
+  },
+  {
+    "id": "P08",
+    "language": "pidgin",
+    "intent": "sale",
+    "prompt": "Bisi buy 3 peak milk, 5,000.",
+    "ambiguous": true,
+    "ground_truth": {
+      "intent": "sale",
+      "items": [{ "name": "peak milk", "quantity": "3", "unit": "tin" }],
+      "amount": "5000.0000",
+      "amount_type": null,
+      "customer": "Bisi",
+      "payment_status": null
+    }
+  },
+  {
+    "id": "P09",
+    "language": "nigerian_english",
+    "intent": "purchase",
+    "prompt": "I bought ten cartons of indomie and two bags of rice from Chinedu for twenty-five thousand naira.",
+    "ground_truth": {
+      "intent": "purchase",
+      "items": [
+        { "name": "indomie", "quantity": "10", "unit": "carton" },
+        { "name": "rice", "quantity": "2", "unit": "bag" }
+      ],
+      "amount": "25000.0000",
+      "amount_type": "total",
+      "customer": "Chinedu",
+      "payment_status": null
+    }
+  },
+  {
+    "id": "P10",
+    "language": "nigerian_english",
+    "intent": "purchase",
+    "prompt": "I bought half bag of sugar from Mama Sade for six thousand five hundred naira and paid cash.",
+    "ground_truth": {
+      "intent": "purchase",
+      "items": [{ "name": "sugar", "quantity": "0.5", "unit": "bag" }],
+      "amount": "6500.0000",
+      "amount_type": "total",
+      "customer": "Mama Sade",
+      "payment_status": "paid"
+    }
+  },
+  {
+    "id": "P11",
+    "language": "pidgin",
+    "intent": "purchase",
+    "prompt": "I buy twenty bag of cement from Alhaji for two hundred and fifty thousand.",
+    "ground_truth": {
+      "intent": "purchase",
+      "items": [{ "name": "cement", "quantity": "20", "unit": "bag" }],
+      "amount": "250000.0000",
+      "amount_type": "total",
+      "customer": "Alhaji",
+      "payment_status": null
+    }
+  },
+  {
+    "id": "P12",
+    "language": "pidgin",
+    "intent": "purchase",
+    "prompt": "Chinedu supply biscuit wey cost 5k. I never pay am.",
+    "ground_truth": {
+      "intent": "purchase",
+      "items": [{ "name": "biscuit", "quantity": null, "unit": null }],
+      "amount": "5000.0000",
+      "amount_type": "total",
+      "customer": "Chinedu",
+      "payment_status": "credit"
+    }
+  },
+  {
+    "id": "P13",
+    "language": "nigerian_english",
+    "intent": "purchase",
+    "prompt": "Purchase three bottles of groundnut oil at one thousand eight hundred each from Bose. Paid cash.",
+    "ground_truth": {
+      "intent": "purchase",
+      "items": [{ "name": "groundnut oil", "quantity": "3", "unit": "bottle" }],
+      "amount": "1800.0000",
+      "amount_type": "unit_price",
+      "customer": "Bose",
+      "payment_status": "paid"
+    }
+  },
+  {
+    "id": "P14",
+    "language": "pidgin",
+    "intent": "purchase",
+    "prompt": "I buy one carton of soap from Ife, total twelve thousand.",
+    "ground_truth": {
+      "intent": "purchase",
+      "items": [{ "name": "soap", "quantity": "1", "unit": "carton" }],
+      "amount": "12000.0000",
+      "amount_type": "total",
+      "customer": "Ife",
+      "payment_status": null
+    }
+  },
+  {
+    "id": "P15",
+    "language": "nigerian_english",
+    "intent": "expense",
+    "prompt": "I paid five thousand naira for transport.",
+    "ground_truth": {
+      "intent": "expense",
+      "items": [{ "name": "transport", "quantity": null, "unit": null }],
+      "amount": "5000.0000",
+      "amount_type": "total",
+      "customer": null,
+      "payment_status": "paid"
+    }
+  },
+  {
+    "id": "P16",
+    "language": "nigerian_english",
+    "intent": "expense",
+    "prompt": "Rent for this month is twenty thousand naira. I have paid it.",
+    "ground_truth": {
+      "intent": "expense",
+      "items": [{ "name": "rent", "quantity": null, "unit": null }],
+      "amount": "20000.0000",
+      "amount_type": "total",
+      "customer": null,
+      "payment_status": "paid"
+    }
+  },
+  {
+    "id": "P17",
+    "language": "nigerian_english",
+    "intent": "expense",
+    "prompt": "The light bill is two thousand five hundred naira and I paid it.",
+    "ground_truth": {
+      "intent": "expense",
+      "items": [{ "name": "power", "quantity": null, "unit": null }],
+      "amount": "2500.0000",
+      "amount_type": "total",
+      "customer": null,
+      "payment_status": "paid"
+    }
+  },
+  {
+    "id": "P18",
+    "language": "pidgin",
+    "intent": "expense",
+    "prompt": "I pay 5k for transport.",
+    "ground_truth": {
+      "intent": "expense",
+      "items": [{ "name": "transport", "quantity": null, "unit": null }],
+      "amount": "5000.0000",
+      "amount_type": "total",
+      "customer": null,
+      "payment_status": "paid"
+    }
+  },
+  {
+    "id": "P19",
+    "language": "pidgin",
+    "intent": "expense",
+    "prompt": "Shop rent na twenty thousand. I don pay.",
+    "ground_truth": {
+      "intent": "expense",
+      "items": [{ "name": "rent", "quantity": null, "unit": null }],
+      "amount": "20000.0000",
+      "amount_type": "total",
+      "customer": null,
+      "payment_status": "paid"
+    }
+  },
+  {
+    "id": "P20",
+    "language": "pidgin",
+    "intent": "expense",
+    "prompt": "I buy fuel for eight thousand five hundred.",
+    "ground_truth": {
+      "intent": "expense",
+      "items": [{ "name": "fuel", "quantity": null, "unit": null }],
+      "amount": "8500.0000",
+      "amount_type": "total",
+      "customer": null,
+      "payment_status": "paid"
+    }
+  },
+  {
+    "id": "P21",
+    "language": "nigerian_english",
+    "intent": "customer_payment",
+    "prompt": "Ada paid twelve thousand five hundred naira of her debt.",
+    "ground_truth": {
+      "intent": "customer_payment",
+      "items": [],
+      "amount": "12500.0000",
+      "amount_type": "total",
+      "customer": "Ada",
+      "payment_status": "paid"
+    }
+  },
+  {
+    "id": "P22",
+    "language": "nigerian_english",
+    "intent": "customer_payment",
+    "prompt": "Chidi paid two hundred and fifty naira.",
+    "ground_truth": {
+      "intent": "customer_payment",
+      "items": [],
+      "amount": "250.0000",
+      "amount_type": "total",
+      "customer": "Chidi",
+      "payment_status": "paid"
+    }
+  },
+  {
+    "id": "P23",
+    "language": "pidgin",
+    "intent": "customer_payment",
+    "prompt": "Ade pay five thousand for the money wey e owe.",
+    "ground_truth": {
+      "intent": "customer_payment",
+      "items": [],
+      "amount": "5000.0000",
+      "amount_type": "total",
+      "customer": "Ade",
+      "payment_status": "paid"
+    }
+  },
+  {
+    "id": "P24",
+    "language": "pidgin",
+    "intent": "customer_payment",
+    "prompt": "Bola pay five thousand naira today.",
+    "ground_truth": {
+      "intent": "customer_payment",
+      "items": [],
+      "amount": "5000.0000",
+      "amount_type": "total",
+      "customer": "Bola",
+      "payment_status": "paid"
+    }
+  },
+  {
+    "id": "P25",
+    "language": "nigerian_english",
+    "intent": "customer_payment",
+    "prompt": "Mama Sade paid N45,000 today.",
+    "ground_truth": {
+      "intent": "customer_payment",
+      "items": [],
+      "amount": "45000.0000",
+      "amount_type": "total",
+      "customer": "Mama Sade",
+      "payment_status": "paid"
+    }
+  },
+  {
+    "id": "P26",
+    "language": "nigerian_english",
+    "intent": "debt_query",
+    "prompt": "How much does Ada owe?",
+    "ground_truth": {
+      "intent": "debt_query",
+      "items": [],
+      "amount": null,
+      "amount_type": null,
+      "customer": "Ada",
+      "payment_status": null
+    }
+  },
+  {
+    "id": "P27",
+    "language": "nigerian_english",
+    "intent": "debt_query",
+    "prompt": "What is Chinedu's balance?",
+    "ground_truth": {
+      "intent": "debt_query",
+      "items": [],
+      "amount": null,
+      "amount_type": null,
+      "customer": "Chinedu",
+      "payment_status": null
+    }
+  },
+  {
+    "id": "P28",
+    "language": "pidgin",
+    "intent": "debt_query",
+    "prompt": "How much Mama Sade dey owe us?",
+    "ground_truth": {
+      "intent": "debt_query",
+      "items": [],
+      "amount": null,
+      "amount_type": null,
+      "customer": "Mama Sade",
+      "payment_status": null
+    }
+  },
+  {
+    "id": "P29",
+    "language": "pidgin",
+    "intent": "debt_query",
+    "prompt": "Ade still get debt?",
+    "ground_truth": {
+      "intent": "debt_query",
+      "items": [],
+      "amount": null,
+      "amount_type": null,
+      "customer": "Ade",
+      "payment_status": null
+    }
+  },
+  {
+    "id": "P30",
+    "language": "nigerian_english",
+    "intent": "debt_query",
+    "prompt": "Did Bola finish paying?",
+    "ground_truth": {
+      "intent": "debt_query",
+      "items": [],
+      "amount": null,
+      "amount_type": null,
+      "customer": "Bola",
+      "payment_status": null
+    }
+  },
+  {
+    "id": "P31",
+    "language": "nigerian_english",
+    "intent": "stock_query",
+    "prompt": "How many bags of rice are left?",
+    "ground_truth": {
+      "intent": "stock_query",
+      "items": [{ "name": "rice", "quantity": null, "unit": "bag" }],
+      "amount": null,
+      "amount_type": null,
+      "customer": null,
+      "payment_status": null
+    }
+  },
+  {
+    "id": "P32",
+    "language": "nigerian_english",
+    "intent": "stock_query",
+    "prompt": "How many cartons of milk remain in the shop?",
+    "ground_truth": {
+      "intent": "stock_query",
+      "items": [{ "name": "milk", "quantity": null, "unit": "carton" }],
+      "amount": null,
+      "amount_type": null,
+      "customer": null,
+      "payment_status": null
+    }
+  },
+  {
+    "id": "P33",
+    "language": "pidgin",
+    "intent": "stock_query",
+    "prompt": "Rice still remain? How many bag?",
+    "ground_truth": {
+      "intent": "stock_query",
+      "items": [{ "name": "rice", "quantity": null, "unit": "bag" }],
+      "amount": null,
+      "amount_type": null,
+      "customer": null,
+      "payment_status": null
+    }
+  },
+  {
+    "id": "P34",
+    "language": "pidgin",
+    "intent": "stock_query",
+    "prompt": "Cement don finish?",
+    "ground_truth": {
+      "intent": "stock_query",
+      "items": [{ "name": "cement", "quantity": null, "unit": null }],
+      "amount": null,
+      "amount_type": null,
+      "customer": null,
+      "payment_status": null
+    }
+  },
+  {
+    "id": "P35",
+    "language": "nigerian_english",
+    "intent": "stock_query",
+    "prompt": "How many bottles of groundnut oil are in stock?",
+    "ground_truth": {
+      "intent": "stock_query",
+      "items": [{ "name": "groundnut oil", "quantity": null, "unit": "bottle" }],
+      "amount": null,
+      "amount_type": null,
+      "customer": null,
+      "payment_status": null
+    }
+  },
+  {
+    "id": "P36",
+    "language": "nigerian_english",
+    "intent": "daily_sales_query",
+    "prompt": "What is today's total sales?",
+    "ground_truth": {
+      "intent": "daily_sales_query",
+      "items": [],
+      "amount": null,
+      "amount_type": null,
+      "customer": null,
+      "payment_status": null
+    }
+  },
+  {
+    "id": "P37",
+    "language": "nigerian_english",
+    "intent": "daily_sales_query",
+    "prompt": "How much did we sell today?",
+    "ground_truth": {
+      "intent": "daily_sales_query",
+      "items": [],
+      "amount": null,
+      "amount_type": null,
+      "customer": null,
+      "payment_status": null
+    }
+  },
+  {
+    "id": "P38",
+    "language": "pidgin",
+    "intent": "daily_sales_query",
+    "prompt": "Wetin we sell today?",
+    "ground_truth": {
+      "intent": "daily_sales_query",
+      "items": [],
+      "amount": null,
+      "amount_type": null,
+      "customer": null,
+      "payment_status": null
+    }
+  },
+  {
+    "id": "P39",
+    "language": "pidgin",
+    "intent": "daily_sales_query",
+    "prompt": "How much sales for today?",
+    "ground_truth": {
+      "intent": "daily_sales_query",
+      "items": [],
+      "amount": null,
+      "amount_type": null,
+      "customer": null,
+      "payment_status": null
+    }
+  },
+  {
+    "id": "P40",
+    "language": "nigerian_english",
+    "intent": "daily_sales_query",
+    "prompt": "Give me today's sales for cash and for credit.",
+    "ground_truth": {
+      "intent": "daily_sales_query",
+      "items": [],
+      "amount": null,
+      "amount_type": null,
+      "customer": null,
+      "payment_status": null
+    }
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "note": "Scripted study names only. This is not a customer list from a real business.",
+  "customers": [
+    { "name": "Ada", "aliases": ["Mummy Ada"] },
+    { "name": "Mama Sade", "aliases": ["Sade"] },
+    { "name": "Chinedu", "aliases": ["Chinedu Stores"] }
+  ],
+  "products": [
+    { "name": "rice", "aliases": ["bag rice"] },
+    { "name": "peak milk", "aliases": ["milk"] }
+  ]
+}

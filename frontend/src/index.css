@@ -1,0 +1,50 @@
+:root {
+  --ink: #1c2820;
+  --forest: #0c4f34;
+  --leaf: #1a7a4c;
+  --gold: #b0893e;
+  --cream: #f3eee4;
+  --paper: #fffdf8;
+  --line: #e3d9c8;
+  --muted: #5c6b61;
+  --danger: #8f2d28;
+  --corner: 0.375rem;
+  color: var(--ink);
+  background:
+    radial-gradient(900px 420px at 50% -180px, #d7eadc 0%, transparent 72%),
+    var(--cream);
+  font-family: "Segoe UI", "Noto Sans", system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+h1,
+h2 {
+  font-family: Palatino, "Palatino Linotype", Georgia, serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: var(--leaf);
+}
+
+:focus-visible {
+  outline: 2px solid var(--leaf);
+  outline-offset: 2px;
+}
+
+.loading {
+  width: min(46rem, calc(100% - 2rem));
+  margin: 2.5rem auto;
+  color: var(--muted);
+}

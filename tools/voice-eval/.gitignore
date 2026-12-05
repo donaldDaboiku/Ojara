@@ -1,0 +1,7 @@
+audio/
+output/
+.env
+*.wav
+*.mp3
+*.m4a
+*.webm
